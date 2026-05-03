@@ -1,0 +1,65 @@
+<html th:replace="~{Seller/Sellerbase::layout(~{::main})}">
+   <body>
+      <main>
+        <div class="row">
+           <div class="col-sm-12">
+              <div class="card-header bg-primary text-white">
+                 <h4 class="text-center text-white m-0">Manage All Received Orders</h4>
+              </div>
+              <div class="card-body">
+                <div class="table-responsive">
+                   <table class="table table-bordered">
+                      <thead>
+                         <tr>
+                           <th>Sr No.</th>
+                           <th>Product Name</th>
+                           <th>Images</th>
+                           <th>Category</th>
+                           <th>Price/Unit</th>
+                           <th>Discount</th>
+                           <th>Total Price</th>
+                           <th>Quantity</th>
+                           <th>Buyer</th>
+                           <th>Contact No.</th>
+                           <th>Address</th>
+                           <th>Payment Id</th>
+                           <th>Order Id</th>
+                           <th>Order Status</th>
+                           <th>Action</th>
+                         </tr>
+                      </thead>
+                      <tbody>
+                          <tr th:each="order, srno:${orders}">
+                           <td th:text="${srno.index+1}" class="text-center">Sr No.</td>
+                           <td th:text="${order.productName}">Product Name</td>
+                           <td>Images</td>
+                           <td  th:text="${order.category}">Category</td>
+                           <td  th:text="${'₹'+order.pricePerUnit}" class="text-center">Price/Unit</td>
+                           <td  th:text="${order.discount+'%'}" class="text-center text-danger">Discount</td>
+                           <td  th:text="${'₹'+order.finalPrice}" class="text-center text-success">Total Price</td>
+                           <td   th:text="${order.quantity}" class="text-center">Quantity</td>
+                           <td  th:text="${order.users.name}">Buyer</td>
+                           <td  th:text="${order.users.contactNumber}">Contact No.</td>
+                           <td  th:text="${order.users.address}">Address</td>
+                           <td  th:text="${order.paymentId}">Payment Id</td>
+                           <td  th:text="${order.orderId}">Order Id</td>
+                           <td th:text="${order.status}"></td>
+                           <td class="text-center">
+                               <a onclick="return confirm('Are you sure want to cancel this order?')" th:href="@{CancelOrder(id=${order.id})}" th:if="${order.status.name()=='CONFIRMED'}" class="btn btn-danger btn-sm">Cancel</a>
+                               <a th:href="@{UpdateOrder(id=${order.id})}" th:if="${order.status.name()=='CONFIRMED'}" class="btn btn-info btn-sm">Dispatched</a>
+                               <a th:href="@{UpdateOrder(id=${order.id})}" th:if="${order.status.name()=='DISPATCHED'}" class="btn btn-secondary btn-sm" >Out For Delivery</a>
+                               <a th:href="@{UpdateOrder(id=${order.id})}" th:if="${order.status.name()=='OUT_FOR_DELIVERED'}" class="btn btn-success btn-sm">Delivered</a>
+                               
+                               <span th:if="${order.status.name()=='CANCELLED'}">❌</span>
+                               <span th:if="${order.status.name()=='DELIVERED'}">✔️</span>
+                           </td>
+                         </tr>
+                      </tbody>
+                   </table>
+                </div>
+              </div>
+           </div>
+        </div>
+      </main>
+   </body>
+</html>

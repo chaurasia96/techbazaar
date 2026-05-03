@@ -1,0 +1,56 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+  <body>
+      <main>
+          <div class="row">
+            <div class="col-sm-7 mx-auto">
+              <div class="card">
+              <div class="card-header">
+                <div class="card-header bg-primary">
+                   <h4 class="text-center text-white m-0">Add Product Categories</h4>
+                </div>
+              </div>
+              <div class="card-body">
+                <form method="post">
+                    <div class="w-75 mx-auto">
+                       <label>Enter Product Categorie Name</label>
+                       <input type="text" class="form-control" name="category" placeholder="Category Name..." required>
+                    </div>
+                    <div class="mt-5 text-center">
+                        <button type="submit" class="btn btn-primary">Add Category</button>
+                    </div>
+                </form>
+              </div>
+            </div>
+            </div>
+            
+            <div class="col-sm-10 mx-auto">
+               <div class="card mt-4">
+                  <div class="card-header bg-primary py-2 ">
+                     <h4 class="text-center text-white m-0">Product Categories</h4>
+                  </div>
+                  <div class="card-body">
+                     <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                               <th>Sr No.</th>
+                               <th>Category Name</th>
+                               <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="cate, srno : ${categories}">
+                               <td th:text="${srno.index + 1}" width="10%" class="text-center">1</td>
+                               <td th:text="${cate.categoryName}">ABCD</td>
+                               <td width="20%" class="text-center">
+                                 <a th:href="@{DeleteCategory(id = ${cate.id})}" onclick="return confirm('Are you sure want to delete?')" class="btn btn-danger btn-sm">Delete</a>
+                               </td>
+                            </tr>
+                        </tbody>
+                     </table>
+                  </div>
+               </div>
+            </div>
+          </div>
+      </main>
+  </body>
+</html>

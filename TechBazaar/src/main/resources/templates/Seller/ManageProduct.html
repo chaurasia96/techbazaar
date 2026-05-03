@@ -1,0 +1,74 @@
+<html th:replace="~{Seller/Sellerbase::layout(~{::main})}">
+   <body>
+      <main>
+          <div class="row">
+            <div class="col-sm-12">
+               <div class="card">
+                  <div class="card-header bg-primary">
+                      <h4 class="text-center text-white m-0">Manage Your Products</h4>
+                  </div>
+                  <div class="card-body">
+                      <div class="table-responsive">
+                        <table class="table table-bordered">
+                          <thead>
+                             <tr>
+                               <th>Sr. No</th>
+                               <th>Product Name</th>
+                               <th>Product Images</th>
+                               <th>Price/Unit</th>
+                               <th>Discount %</th>
+                               <th>Selling Price</th>
+                               <th>Quantity</th>
+                               <th>Category</th>
+                               <th>Description</th>
+                               <th>Status</th>
+                               <th>Action</th>
+                             </tr>
+                          </thead>
+                          <tbody>
+                             <tr th:each="product, srno : ${productList}">
+                               <td th:text="${srno.index+1}"></td>
+                               <td th:text="${product.productName}"></td>
+                               <td>
+                                  <img alt="NAN" th:each="pimg : ${product.images}" th:src="@{'/ProductImages/' + ${pimg}}" width="50px" class="p-1">
+                               </td>
+                               <td class="text-center" th:text="${'₹'+product.pricePerUnit}"></td>
+                               <td class="text-center" th:text="${product.discount + '%'}"></td>
+                               <td class="text-center" th:text="${'₹'+(product.pricePerUnit - product.pricePerUnit*product.discount/100)}"></td>
+                               <td class="text-center" th:text="${product.quantity}"></td>
+                               <td th:text="${product.category}"></td>
+                               <td>
+                                  <span th:text="${#strings.abbreviate(product.productDescription, 40)}"></span>
+                                  <a href="#" data-bs-toggle="modal" th:data-bs-target="'#descModal__' + ${product.id}">View More..</a>
+                               </td>
+                               <td th:text="${product.status}"class="fw-bold" th:classappend="${product.status.name() == 'AVAILABLE' ? 'text-success' : 'text-danger'}"></td>
+                               <td>
+                                  <a th:href="@{UpdateProduct(id=${product.id})}" class="btn btn-outline-success px-4 btn-sm">Update</a>
+                               </td>
+                             </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                  </div>
+               </div>
+            </div>
+          </div>
+
+<!-- Modal -->
+<div class="modal fade" th:each="product : ${productList}" th:id="'descModal__' + ${product.id}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content border-0">
+      <div class="modal-header bg-primary text-white border-0">
+        <h1 class="modal-title fs-5 text-white" id="exampleModalLabel">Product : <span th:text="${product.productName}"></span></h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <h5 class="fw-bold">Product Description</h5>
+        <p th:text="${product.productDescription}"></p>
+      </div>
+    </div>
+  </div>
+</div>
+      </main>
+   </body>
+</html>

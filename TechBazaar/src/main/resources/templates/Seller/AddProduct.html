@@ -1,0 +1,68 @@
+<html th:replace="~{Seller/Sellerbase::layout(~{::main})}">
+   <body>
+     <main>
+         <div class="row">
+            <div class="col-sm-10 mx-auto">
+              <div class="card">
+                <div class="card-header bg-primary">
+                  <h4 class="text-center text-white m-0"><i class="ti ti-circle-plus"></i>Add Your Product From Here</h4>
+                </div>
+                <div class="card-body">
+                   <form method="post" th:objects="${product}" enctype="multipart/form-data">
+                       <div class="row">
+                          <div class="col-sm-6 mt-3">
+                            <label class="fw-bold">Enter Product Name :</label>
+                            <input th:field="${product.productName}" type="text" class="form-control" required placeholder="Product Name...">
+                          </div>
+                          <div class="col-sm-6 mt-3">
+                            <label class="fw-bold">Select Product Category</label>
+                            <select th:field="${product.category}" class="form-control">
+                               <option value="">--Select Category--</option>
+                               <option th:each="cate : ${categories}" th:value="${cate.categoryName}" th:text="${cate.categoryName}"></option>
+                            </select>
+                          </div>
+                          <div class="col-sm-6 mt-3">
+                             <label class="fw-bold">Product Price/Unit(in Rs.)</label>
+                             <input id="price" type="number" th:field="${product.pricePerUnit}" min="1" class="form-control" placeholder="Enter Product Price..." required>
+                          </div>
+                          <div class="col-sm-6 mt-3">
+                             <label class="fw-bold">Discount (In Precentage %)</label>
+                             <input th:field="${product.discount}" id="discount" type="number" min="0" max="90" class="form-control" placeholder="Discount..." required>
+                          </div>
+                          <div class="col-sm-6 mt-3">
+                             <label class="fw-bold">Final Selling Price/Unit</label>
+                             <input id="sellingPrice" type="text" class="form-control fw-bold text-danger" readonly="readonly" placeholder="Selling Price">
+                          </div>
+                          <div class="col-sm-6 mt-3">
+                             <label class="fw-bold">Enter Product Quantity(in Pcs.)</label>
+                             <input type="number" th:field="${product.quantity}" min="5" class="form-control" placeholder="Enter Product Quantity..." required>
+                          </div>
+                          <div class="col-sm-12 mt-3">
+                             <label class="fw-bold">Select Maximum 3 Product Images</label>
+                             <input name="productImages" type="file" class="form-control" accept="image/*" multiple required>
+                          </div>
+                          <div class="col-sm-12 mt-3">
+                             <label class="fw-bold">Enter Product Description</label>
+                             <textarea th:field="${product.productDescription}" rows="2" class="form-control" placeholder="Write Product Description in maximum 100 words"></textarea>
+                          </div>
+                          <div class="col-sm-12 mt-5 text-center">
+                             <button type="submit" class="btn btn-primary">Add Product</button>
+                          </div>
+                       </div>
+                   </form>
+                </div>
+              </div>
+            </div>
+         </div>
+         <script type="text/javascript">
+             var price = document.getElementById("price");
+             var discount = document.getElementById("discount");
+             var sellingPrice = document.getElementById("sellingPrice");
+             
+             discount.addEventListener('keyup', ()=>{
+            	 sellingPrice.value = (price.value - (price.value*discount.value)/100) + "Rs.";
+             })
+         </script>
+     </main>
+   </body>
+</html>

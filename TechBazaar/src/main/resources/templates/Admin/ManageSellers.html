@@ -1,0 +1,51 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+     <body>
+          <main>
+               <div class="row">
+                 <div class="col-sm-12">
+                     <div class="card">
+                         <div class="card-header bg-primary">
+                             <h4 class="text-white m-0">Manage Sellers</h4>
+                         </div>
+                         <div class="card-body">
+                             <div class="table-responsive">
+                                 <table class="table table-bordered">
+                                 <thead>
+                                      <tr>
+                                         <th>Sr. No.</th>
+                                         <th>profile Pic</th>
+                                         <th>Seller Name</th>
+                                         <th>Contact No</th>
+                                         <th>Email</th>
+                                         <th>Gender</th>
+                                         <th>Reg. Date</th>
+                                         <th>User Status</th>
+                                         <th>Action</th>
+                                       </tr>
+                                  </thead> 
+                                  <tbody>
+                                       <tr th:each="seller, srno : ${sellerList}">
+                                          <td th:text="${srno.index+1}"></td>
+                                          <td>@</td>
+                                          <td th:text="${seller.name}"></td>
+                                          <td th:text="${seller.contactNumber}"></td>
+                                          <td th:text="${seller.email}"></td>
+                                          <td th:text="${seller.gender}"></td>
+                                          <td th:text="${seller.regDate}"></td>
+                                          <td th:text="${seller.status}"></td>
+                                          <td>
+                                             <a href="#" class="btn btn-success">Edit</a>
+                                             <a href="#" class="btn btn-danger">Delete</a>
+                                          </td>
+                                          <td></td>
+                                       </tr>
+                                  </tbody>      
+                                 </table>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+               </div>
+          </main>
+     </body>
+</html>

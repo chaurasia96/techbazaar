@@ -1,0 +1,786 @@
+<html th:replace="~{base::layout(~{::main})}">
+    <body>
+        <main>
+      
+        <!-- Category dropdown -->
+        <select class="form-select border-0 bg-light fw-semibold px-3" style="max-width:160px; font-size:0.95rem;">
+          <option selected>All</option>
+          <option>Laptops</option>
+          <option>Mobiles</option>
+          <option>Accessories</option>
+          <option>Smart Home</option>
+        </select>
+
+         
+
+    <!-- 🔹 Quick Categories -->
+    <nav class="d-flex justify-content-center mt-2 flex-wrap border-top border-light pt-1 small">
+      <a href="#electronics" class="text-white fw-semibold px-2 py-1 text-decoration-none hover-link">Electronics</a>
+      <a href="#mobiles" class="text-white fw-semibold px-2 py-1 text-decoration-none hover-link">Mobiles</a>
+      <a href="#laptops" class="text-white fw-semibold px-2 py-1 text-decoration-none hover-link">Laptops</a>
+      <a href="#accessories" class="text-white fw-semibold px-2 py-1 text-decoration-none hover-link">Accessories</a>
+      <a href="#gaming" class="text-white fw-semibold px-2 py-1 text-decoration-none hover-link">Gaming</a>
+      <a href="#smart-home" class="text-white fw-semibold px-2 py-1 text-decoration-none hover-link">Smart Home</a>
+    </nav>
+
+  </div>
+</header>
+
+<style>
+  
+  .hover-link:hover {
+    color: #00ffd5 !important;
+    text-decoration: underline;
+    transition: 0.3s;
+  }
+
+  /* ✅ Dropdown fix */
+  .dropdown-menu {
+    z-index: 5000 !important;
+  }
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+      
+        
+  <!-- 🔹 Section: Welcome to TechBazaar -->
+<section id="welcome" class="py-5" style="background: linear-gradient(135deg, #0d6efd, #6610f2); color: white;">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Left Column: Headline + Text + CTA -->
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <h1 class="fw-bold display-4 mb-3">
+          Upgrade Your Tech with <span class="text-warning">TechBazaar</span>
+        </h1>
+        <p class="fs-5 mb-4 text-light">
+          Shop the <strong>latest gadgets, premium electronics, and smart solutions</strong>  
+          from top brands — all in one place. Fast delivery, secure payments, and trusted service.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="d-flex gap-3 mb-4">
+          <a href="#featured-products" class="btn btn-warning btn-lg fw-bold px-4 shadow-lg">
+            🚀 Start Shopping
+          </a>
+          <a href="#categories" class="btn btn-outline-light btn-lg fw-bold px-4">
+            Browse Categories
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="d-flex flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-shield-check fs-4 text-success"></i> <span>100% Secure</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-truck fs-4 text-info"></i> <span>Fast Delivery</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-star-fill fs-4 text-warning"></i> <span>Top Brands</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Hero Image -->
+      <div class="col-lg-6 text-center">
+        <div class="position-relative">
+          <!-- Floating Tech Illustration -->
+          <img src="https://via.placeholder.com/550x380/ffffff/000000?text=Tech+Products+Showcase"
+               class="img-fluid rounded-4 shadow-lg" alt="TechBazaar Showcase">
+          <!-- Floating Accent Circle -->
+          <div class="position-absolute top-0 start-0 translate-middle bg-warning rounded-circle"
+               style="width: 120px; height: 120px; opacity: 0.2;"></div>
+          <div class="position-absolute bottom-0 end-0 translate-middle bg-info rounded-circle"
+               style="width: 150px; height: 150px; opacity: 0.2;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+  
+<!-- 🎨 Bootstrap Styling -->
+<style>
+  #welcome h2 {
+    font-size: 2rem;
+  }
+  #welcome p {
+    line-height: 1.6;
+  }
+  #welcome .badge {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+  #welcome .badge:hover {
+    transform: scale(1.2);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+  #welcome img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  #welcome img:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  }
+  #welcome .btn-warning:hover {
+    background-color: #ff6600;
+    color: #fff;
+    transform: translateY(-3px);
+    transition: 0.3s;
+  }
+</style>
+  
+   
+  
+<!-- 🔹 Hero Slider -->
+<section id="hero">
+  <div id="homeCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="2500">
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="slider-banner" style="background: url('https://source.unsplash.com/1920x800/?laptop,technology') center/cover no-repeat;">
+          <div class="slider-overlay d-flex align-items-center">
+            <div class="container text-start text-white">
+              <h1 class="display-5 fw-bold">Biggest Laptop Sale</h1>
+              <p class="lead">Up to 30% Off on Top Brands</p>
+              <a href="#products" class="btn btn-warning btn-lg rounded-pill px-4">Shop Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="slider-banner" style="background: url('https://source.unsplash.com/1920x800/?smartphone,gadgets') center/cover no-repeat;">
+          <div class="slider-overlay d-flex align-items-center">
+            <div class="container text-end text-white">
+              <h1 class="display-5 fw-bold">Latest Smartphones</h1>
+              <p class="lead">Starting from ₹15,999</p>
+              <a href="#products" class="btn btn-info btn-lg rounded-pill px-4">Explore</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <div class="slider-banner" style="background: url('https://source.unsplash.com/1920x800/?gaming,accessories') center/cover no-repeat;">
+          <div class="slider-overlay d-flex align-items-center">
+            <div class="container text-start text-white">
+              <h1 class="display-5 fw-bold">Gaming Accessories</h1>
+              <p class="lead">Headphones, Keyboards & More</p>
+              <a href="#products" class="btn btn-danger btn-lg rounded-pill px-4">Grab Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4 (TV & Fridge) -->
+      <div class="carousel-item">
+        <div class="slider-banner" style="background: url('https://source.unsplash.com/1920x800/?electronics,appliances') center/cover no-repeat;">
+          <div class="slider-overlay d-flex align-items-center">
+            <div class="container text-end text-white">
+              <h1 class="display-5 fw-bold">Home Appliances Sale</h1>
+              <p class="lead">Smart TVs & Fridges at Best Price</p>
+              <a href="#products" class="btn btn-primary btn-lg rounded-pill px-4">Discover Deals</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="2"></button>
+      <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="3"></button>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#homeCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#homeCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- 🎨 Styling -->
+<style>
+  .slider-banner {
+    height: 75vh; /* Balanced professional size */
+    position: relative;
+  }
+
+  .slider-overlay {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(135deg, rgba(10,25,47,0.85), rgba(17,34,64,0.75)); /* 🔹 professional gradient overlay */
+    padding: 40px;
+  }
+</style>
+
+<!-- 🔹 Section 5: Deals of the Day -->
+<section id="deals" class="py-5" style="background: linear-gradient(135deg, #0d6efd, #6610f2); color:white;">
+  <div class="container">
+    
+    <!-- Section Header -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">🔥 Deals of the Day</h2>
+      <p class="fs-5">Grab the hottest discounts before they're gone!</p>
+      <div class="mx-auto" style="width:80px;height:3px;background:#ff6600;border-radius:2px;"></div>
+    </div>
+
+    <!-- Deals Grid -->
+    <div class="row g-4">
+      
+      <!-- Deal 1 -->
+      <div class="col-md-4">
+        <div class="deal-card card h-100 border-0 shadow">
+          <img src="../images/lappy.png" class="card-img-top deal-img" alt="Gaming Laptop">
+          <div class="card-body text-center">
+            <h5 class="fw-bold">Gaming Laptop</h5>
+            <p class="text-muted small">Powerful Performance</p>
+            <h6 class="fw-bold text-success">₹79,999 <span class="text-decoration-line-through text-muted">₹95,000</span></h6>
+            <a href="#" class="btn btn-light btn-sm rounded-pill px-4 mt-2">Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 2 -->
+      <div class="col-md-4">
+        <div class="deal-card card h-100 border-0 shadow">
+          <img src="../images/phone.jpg" class="card-img-top deal-img" alt="Smartphone 5G">
+          <div class="card-body text-center">
+            <h5 class="fw-bold">Smartphone 5G</h5>
+            <p class="text-muted small">Next-Gen Speed</p>
+            <h6 class="fw-bold text-success">₹18,999 <span class="text-decoration-line-through text-muted">₹25,000</span></h6>
+            <a href="#" class="btn btn-light btn-sm rounded-pill px-4 mt-2">Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deal 3 -->
+      <div class="col-md-4">
+        <div class="deal-card card h-100 border-0 shadow">
+          <img src="../images/tv.jpg" class="card-img-top deal-img" alt="Smart TV">
+          <div class="card-body text-center">
+            <h5 class="fw-bold">Smart 4K TV</h5>
+            <p class="text-muted small">Ultra HD Experience</p>
+            <h6 class="fw-bold text-success">₹32,499 <span class="text-decoration-line-through text-muted">₹45,000</span></h6>
+            <a href="#" class="btn btn-light btn-sm rounded-pill px-4 mt-2">Shop Now</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 🎨 Styling -->
+<style>
+  .deal-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .deal-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+  }
+  .deal-img {
+    height: 220px;
+    object-fit: cover;
+  }
+</style>
+
+<!-- Sponsored Golden Edition Section -->
+<section class="py-5" style="background-color: #ffffff;">
+  <div class="container">
+
+    <!-- Sponsored Label at Top -->
+    <div class="mb-4">
+      <h5 class="text-muted fw-bold" style="letter-spacing: 1px;">Sponsored</h5>
+    </div>
+
+    <!-- Golden Card -->
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden" style="background: linear-gradient(145deg, #fff8e1, #ffd700);">
+      <div class="row g-0 align-items-center">
+
+        <!-- Image Side -->
+        <div class="col-md-6 position-relative">
+          <img src="../images/n.jpg" 
+               class="img-fluid w-100 h-100 object-fit-cover rounded-start" 
+               alt="Sponsored Product">
+          <span class="position-absolute top-0 start-0 m-3 px-2 py-1 bg-dark text-warning rounded fw-semibold">
+            Sponsored
+          </span>
+        </div>
+
+        <!-- Content Side -->
+        <div class="col-md-6 p-5">
+          <h3 class="fw-bold text-dark mb-3" style="font-size: 2rem;">Noise Smartwatch XYZ</h3>
+          <p class="text-dark fs-5 mb-4">
+            Discover the exclusive golden edition of the Noise Smartwatch. Premium design, advanced features, and elegant style for those who value luxury in technology.
+          </p>
+          
+          <h4 class="fw-bold text-dark mb-4" style="font-size: 1.8rem;">
+            ₹1,799 
+            <small class="text-muted fs-6"><del>₹2,299</del></small>
+          </h4>
+
+          <a href="#" class="btn btn-lg px-5 py-3 rounded-pill text-dark fw-bold" 
+             style="background: linear-gradient(90deg, #ffcc00, #ff9900); font-size: 1.2rem;">
+            Shop Now ✨
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .card img {
+    transition: transform 0.3s ease;
+  }
+  .card img:hover {
+    transform: scale(1.05);
+  }
+</style>
+  
+  
+  <!-- 🔹 Section 3: Featured Products -->
+<section id="featured-products" class="py-5" style="background-color:#f8f9fa;">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="color:#0d6efd;">Featured Products</h2>
+      <p class="text-muted fs-5">Handpicked deals and top-selling items</p>
+      <div class="mx-auto" style="width:80px;height:3px;background:#ff6600;border-radius:2px;"></div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4">
+      
+      <!-- Product 1 -->
+      <div class="col-md-3">
+        <div class="card product-card h-100 border-0 shadow-sm">
+          <img src="../images/l1.jpg" class="card-img-top product-img" alt="Laptop">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Laptop Pro X</h5>
+            <p class="text-muted small">High Performance</p>
+            <h6 class="fw-bold" style="color:#ff6600;">₹55,000 
+              <span class="text-muted text-decoration-line-through small">₹65,000</span>
+            </h6>
+            <a href="#" class="btn btn-custom mt-3">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-md-3">
+        <div class="card product-card h-100 border-0 shadow-sm">
+          <img src="../images/iphone.jpg" class="card-img-top product-img" alt="Smartphone">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Iphone 15 Pro Max</h5>
+            <p class="text-muted small">Latest Model</p>
+            <h6 class="fw-bold" style="color:#ff6600;">₹79,999 
+              <span class="text-muted text-decoration-line-through small">₹1,29999</span>
+            </h6>
+            <a href="#" class="btn btn-custom mt-3">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-md-3">
+        <div class="card product-card h-100 border-0 shadow-sm">
+          <img src="../images/head.jpg" class="card-img-top product-img" alt="Headphones">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Wireless Headphones</h5>
+            <p class="text-muted small">Crystal Clear Sound</p>
+            <h6 class="fw-bold" style="color:#ff6600;">₹2,999 
+              <span class="text-muted text-decoration-line-through small">₹3,999</span>
+            </h6>
+            <a href="#" class="btn btn-custom mt-3">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-md-3">
+        <div class="card product-card h-100 border-0 shadow-sm">
+          <img src="../images/tv1.jpg" class="card-img-top product-img" alt="Smart LED TV">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Smart LED TV</h5>
+            <p class="text-muted small">Ultra HD</p>
+            <h6 class="fw-bold" style="color:#ff6600;">₹39,999 
+              <span class="text-muted text-decoration-line-through small">₹49,999</span>
+            </h6>
+            <a href="#" class="btn btn-custom mt-3">Add to Cart</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 🎨 Styling -->
+<style>
+  /* Product Cards */
+  .product-card {
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+  }
+
+  /* Product Images */
+  .product-img {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover .product-img {
+    transform: scale(1.05);
+  }
+
+  /* Buttons */
+  .btn-custom {
+    background-color: #0d6efd;
+    color: #fff;
+    border-radius: 50px;
+    padding: 8px 22px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .btn-custom:hover {
+    background-color: #ff6600;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255,102,0,0.4);
+    transform: scale(1.05);
+  }
+</style>
+  
+<!-- 🔹 Section: New Arrivals -->
+<section id="new-arrivals" class="py-5" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+  <div class="container">
+    
+    <!-- Section Header -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="color:#0d6efd;">✨ New Arrivals</h2>
+      <p class="text-muted fs-5">Discover the latest and trending products at TechBazaar</p>
+      <div class="mx-auto" style="width:60px;height:3px;background:#ff6600;border-radius:2px;"></div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4">
+      
+      <!-- Product Card -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card shadow-sm border-0 h-100 position-relative">
+          <!-- New Ribbon -->
+          <span class="badge bg-danger position-absolute top-0 start-0 m-2">New</span>
+          <img src="../images/dl.jpg" class="card-img-top rounded-top" alt="Laptop">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Dell Inspiron 15</h6>
+            <p class="text-muted small mb-2">Latest 13th Gen i5 | 16GB RAM</p>
+            <h6 class="text-success fw-bold mb-3">₹54,990</h6>
+            <a href="#" class="btn btn-sm btn-primary px-3 rounded-pill">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card shadow-sm border-0 h-100 position-relative">
+          <span class="badge bg-danger position-absolute top-0 start-0 m-2">New</span>
+          <img src="../images/o1.jpg" class="card-img-top rounded-top" alt="Smartphone">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">OnePlus 12R 5G</h6>
+            <p class="text-muted small mb-2">Snapdragon 8 Gen 2 | 120Hz AMOLED</p>
+            <h6 class="text-success fw-bold mb-3">₹39,999</h6>
+            <a href="#" class="btn btn-sm btn-primary px-3 rounded-pill">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card shadow-sm border-0 h-100 position-relative">
+          <span class="badge bg-danger position-absolute top-0 start-0 m-2">New</span>
+          <img src="../images/tv2.jpg" class="card-img-top rounded-top" alt="Smart TV">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Samsung QLED TV 55"</h6>
+            <p class="text-muted small mb-2">4K Ultra HD | Smart TV</p>
+            <h6 class="text-success fw-bold mb-3">₹74,499</h6>
+            <a href="#" class="btn btn-sm btn-primary px-3 rounded-pill">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Card -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="card shadow-sm border-0 h-100 position-relative">
+          <span class="badge bg-danger position-absolute top-0 start-0 m-2">New</span>
+          <img src="../images/h.jpg" class="card-img-top rounded-top" alt="Headphones">
+          <div class="card-body text-center">
+            <h6 class="fw-bold">Sony WH-1000XM5</h6>
+            <p class="text-muted small mb-2">Noise Cancelling | 40hr Battery</p>
+            <h6 class="text-success fw-bold mb-3">₹29,990</h6>
+            <a href="#" class="btn btn-sm btn-primary px-3 rounded-pill">View Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 🎨 Styling -->
+<style>
+  #new-arrivals .card {
+    border-radius: 15px;
+    transition: all 0.4s ease;
+  }
+  #new-arrivals .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  }
+  #new-arrivals .btn {
+    transition: all 0.3s ease;
+  }
+  #new-arrivals .btn:hover {
+    background-color: #ff6600;
+    border-color: #ff6600;
+  }
+</style>
+
+<!-- Bootstrap Icons CDN (if not added already) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- 🔹 Section 6: Top Brands -->
+<section id="brands" class="py-5 position-relative"
+         style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
+  <div class="container text-center text-white">
+
+    <!-- Section Header -->
+    <h2 class="fw-bold mb-3" 
+        style="background: linear-gradient(90deg, #00c6ff, #0072ff);
+               -webkit-background-clip: text; 
+               -webkit-text-fill-color: transparent;">
+      🌟 Our Trusted Brands
+    </h2>
+    <p class="text-light fs-5 mb-4">We proudly partner with global tech leaders</p>
+    <div class="mx-auto mb-5" 
+         style="width:100px;height:4px;
+                background:linear-gradient(90deg,#ff6600,#ff9900);
+                border-radius:2px;"></div>
+
+
+    <!-- Brands Carousel -->
+    <div id="brandCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- First Row -->
+        <div class="carousel-item active">
+          <div class="row justify-content-center align-items-center g-4 text-center">
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" class="img-fluid" alt="Apple">
+              </div>
+            </div>
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Samsung_Logo.svg" class="img-fluid" alt="Samsung">
+              </div>
+            </div>
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="../images/s.jpg" class="img-fluid" alt="Sony">
+              </div>
+            </div>
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="../images/lg.jpg" class="img-fluid" alt="LG">
+              </div>
+            </div>
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Dell_Logo.svg" class="img-fluid" alt="Dell">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Second Row -->
+        <div class="carousel-item">
+          <div class="row justify-content-center align-items-center g-4 text-center">
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="../images/hp.jpg" class="img-fluid" alt="HP">
+              </div>
+            </div>
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="../images/len.jpg" class="img-fluid" alt="Lenovo">
+              </div>
+            </div>
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" class="img-fluid" alt="Microsoft">
+              </div>
+            </div>
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="../images/as.jpg" class="img-fluid" alt="Asus">
+              </div>
+            </div>
+
+            <div class="col-4 col-md-2">
+              <div class="brand-card">
+                <img src="../images/O.jpg" class="img-fluid" alt="OnePlus">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#brandCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-dark rounded-circle p-2"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#brandCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-dark rounded-circle p-2"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 🎨 Styling -->
+<style>
+  .brand-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .brand-card img {
+    transition: all 0.3s ease;
+    max-height: 60px;
+    object-fit: contain;
+  }
+  .brand-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(13,110,253,0.2);
+  }
+  .brand-card:hover img {
+    transform: scale(1.05);
+  }
+</style>
+
+
+<!-- 🔹 Section: Be a Seller -->
+<section id="seller" class="py-5 bg-primary text-white">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Text Column -->
+      <div class="col-lg-6 text-center text-lg-start mb-4 mb-lg-0">
+        <h2 class="fw-bold mb-3">Be a Seller with TechBazaar</h2>
+        <p class="fs-5 mb-4">Join <span class="fw-bold text-warning">100+ trusted sellers</span> and grow your business with us.</p>
+        
+        <!-- CTA Button -->
+        <a th:href="@{/SellerRegistration}" class="btn btn-warning btn-lg px-4 fw-bold shadow">Start Selling</a>
+      </div>
+
+      <!-- Features Column -->
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <div class="card h-100 text-center border-0 shadow-sm rounded-4">
+              <div class="card-body">
+                <i class="bi bi-graph-up-arrow fs-1 text-primary mb-2"></i>
+                <h6 class="fw-bold">Grow Sales</h6>
+                <p class="small text-muted">Expand your customer reach effortlessly.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="card h-100 text-center border-0 shadow-sm rounded-4">
+              <div class="card-body">
+                <i class="bi bi-shield-check fs-1 text-success mb-2"></i>
+                <h6 class="fw-bold">Trusted Platform</h6>
+                <p class="small text-muted">Sell on a secure and reliable marketplace.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="card h-100 text-center border-0 shadow-sm rounded-4">
+              <div class="card-body">
+                <i class="bi bi-headset fs-1 text-danger mb-2"></i>
+                <h6 class="fw-bold">24/7 Support</h6>
+                <p class="small text-muted">Get dedicated help anytime you need.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="card h-100 text-center border-0 shadow-sm rounded-4">
+              <div class="card-body">
+                <i class="bi bi-cash-stack fs-1 text-info mb-2"></i>
+                <h6 class="fw-bold">Fast Payments</h6>
+                <p class="small text-muted">Receive payments quickly and securely.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 🎨 Bootstrap-Only Styling -->
+<style>
+  /* Button hover effect using Bootstrap classes */
+  .btn-warning:hover {
+    background-color: #ff6600;
+    color: #fff;
+    transform: translateY(-3px);
+    transition: 0.3s;
+  }
+  /* Card hover using Bootstrap utilities */
+  .card:hover {
+    transform: translateY(-5px);
+    transition: 0.3s;
+  }
+</style>
+
+
+  </main>
+    </body>
+</html>

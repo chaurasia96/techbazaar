@@ -1,0 +1,53 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+     <body>
+          <main>
+               <div class="row">
+                 <div class="col-sm-12">
+                     <div class="card">
+                         <div class="card-header bg-primary">
+                             <h4 class="text-white m-0">Manage Buyers</h4>
+                         </div>
+                         <div class="card-body">
+                             <div class="table-responsive">
+                                 <table class="table table-bordered">
+                                 <thead>
+                                      <tr>
+                                         <th>Sr. No.</th>
+                                         <th>profile Pic</th>
+                                         <th>Buyer Name</th>
+                                         <th>Contact No</th>
+                                         <th>Email</th>
+                                         <th>Gender</th>
+                                         <th>Reg. Date</th>
+                                         <th>User Status</th>
+                                         
+                                       </tr>
+                                  </thead> 
+                                  <tbody>
+                                       <tr th:each="buyer, srno : ${buyerList}">
+                                          <td class="text-center" th:text="${srno.index+1}"></td>
+                                          <td class="text-center">
+                                             <img th:if="${buyer.profilePic == null}" alt="image not found" src="../assets/images/user/avatar-1.jpg" class="rounded-circle" width="45px">
+                                             <img th:if="${buyer.profilePic != null}" alt="image not found" th:src="@{'/ProfilePic/'+ ${buyer.profilePic}}" class="rounded-circle border border-dark" width="45px">
+                                          </td>
+                                          <td th:text="${buyer.name}"></td>
+                                          <td th:text="${buyer.contactNumber}"></td>
+                                          <td th:text="${buyer.email}"></td>
+                                          <td th:text="${buyer.gender}"></td>
+                                          <td th:text="${#temporals.format(buyer.regDate, 'dd-MM-yyyy HH:mm')}"></td>
+                                          <td class="text-center">
+                                             <a th:href="@{BuyerStatus(id = ${buyer.id})}" class="btn btn-sm" th:classappend="${buyer.status.name() == 'PENDING'} ? 'btn-warning' : (${buyer.status.name() == 'APPROVED'} ? 'btn-success' : 'btn-danger')" th:text="${buyer.status}"></a>
+                                          </td>
+                                          
+                                          <td></td>
+                                       </tr>
+                                  </tbody>      
+                                 </table>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+               </div>
+          </main>
+     </body>
+</html>

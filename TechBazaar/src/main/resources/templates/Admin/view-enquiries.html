@@ -1,0 +1,49 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+<head>
+    <title>All Enquiries - TechBazaar Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+<main>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-primary">📩 All Customer Enquiries</h3>
+        <a href="/Admin/Dashboard" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h6 class="mb-0">Customer Enquiries</h6>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="enq, iterStat : ${enquiries}">
+                        <td th:text="${iterStat.count}"></td>
+                        <td th:text="${enq.name}"></td>
+                        <td th:text="${enq.email}"></td>
+                        <td th:text="${enq.subject}"></td>
+                        <td th:text="${enq.message}"></td>
+                        <td th:text="${#temporals.format(enq.enquiryDate, 'dd-MM-yyyy HH:mm')}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(enquiries)}">
+                        <td colspan="6" class="text-center text-muted">No enquiries found</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

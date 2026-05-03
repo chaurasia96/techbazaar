@@ -1,0 +1,52 @@
+
+<html th:replace="~{Seller/Sellerbase::layout(~{::main})}">
+    <body>
+        <main>
+           <div class="row">
+             <div class="col-sm-11 mx-auto">
+                 <div class="card">
+                   <div class="card-header bg-primary py-3">
+                       <h4 class="text-white text-center m-0">Your Personal Details</h4>
+                   </div>
+                   <div class="card-body">
+                   <div class="row">
+                      <div class="col-sm-4 text-center p-3">
+                        <img alt="image not found" th:src="@{'/ProfilePic/'+ ${seller.profilePic}}" width="250px" height="250px" class="rounded-circle shadow border border-1 border-dark">
+                        <br><br>
+                        <p class="m-0 fw-bold fs-5"> <i class="ti ti-user fs-4"></i> <span th:text="${seller.Name}"></span> </p>
+                        <p class="m-0"> <i class="ti ti-phone fs-4"></i> +91 <span th:text="${seller.contactNumber}"></span> </p>
+                        <p class="m-0"> <i class="ti ti-mail"></i> <span th:text="${seller.email}" ></span> </p>
+                      </div>
+                      <div class="pt-3">
+		              <form method="post" enctype="multipart/form-data">
+			          <div class="d-flex">
+				      <input type="file" name="profileImage" class="form-control border-info w-75">
+				      <button type="submit" class="btn btn-info rounded-pill">Upload</button>
+			         </div>
+		             </form>
+	                 </div>
+                      <div class="col-sm-8">
+                         <table class="table w-75 mx-auto mt-4">
+                            <tr>
+                              <th width="40%">Gender</th>
+                              <td th:text="${seller.gender}"></td>
+                            </tr>
+                            
+                            <tr>
+                              <th width="40%">Aadhar Number</th>
+                              <td th:text="${seller.aadharNumber}"></td>
+                            </tr>
+                            <tr>
+                              <th width="40%">GST No.</th>
+                              <td th:text="${seller.gstNumber}"></td>
+                            </tr>
+                         </table>
+                      </div>
+                      </div>
+                   </div>
+                 </div>
+             </div>
+           </div>
+        </main>
+    </body>
+</html>

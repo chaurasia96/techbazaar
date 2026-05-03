@@ -1,0 +1,128 @@
+<html th:replace="~{base::layout(~{::main})}">
+<main>
+  <div class="container pt-4" style="min-height: 83vh;">
+
+    <!-- Page Title -->
+    <div class="text-center mb-5">
+      <h1 class="fw-bold">🛍️ My Orders</h1>
+      <p class="text-white">Track all your orders, their progress, and payment details here.</p>
+    </div>
+
+    <!-- Orders List -->
+    <div class="d-flex flex-column gap-4" th:if="${orders != null and !orders.isEmpty()}">
+
+      <!-- Single Order Row -->
+      <div class="card border-0 shadow rounded-4 overflow-hidden order-card"
+           th:each="order : ${orders}">
+        <div class="row g-0">
+         
+          <!-- Left: Image Carousel -->
+          <div class="col-md-3 p-3 bg-light">
+            <div id="carousel-[[${order.id}]]" class="carousel slide h-100" data-bs-ride="carousel">
+              <div class="carousel-inner" style="height:100%;max-height:250px;">
+                <div th:each="img,iter : ${order.images}"
+                     th:class="'carousel-item ' + (${iter.index==0} ? 'active' : '')">
+                  <img th:src="@{'/ProductImages/'+${img}}"
+                       class="d-block w-100 h-100 p-3"
+                       style="object-fit:cover;">
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button"
+                      th:attr="data-bs-target='#carousel-'+${order.id}" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+              </button>
+              <button class="carousel-control-next" type="button"
+                      th:attr="data-bs-target='#carousel-'+${order.id}" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Order Details -->
+          <div class="col-md-9 p-4 pb-0">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <h5 class="card-title fw-bold mb-1" th:text="${order.productName}">Product Name</h5>
+                  <span class="badge bg-primary-subtle text-primary px-3 py-1"
+                        th:text="${order.category}">Category</span>
+                </div>
+                <span class="badge px-3 py-2 fs-6"
+                      th:classappend="${order.status.name()=='DELIVERED'}?'bg-success':
+                                      (${order.status.name()=='CANCELLED'}?'bg-danger':
+                                      'bg-warning text-dark')"
+                      th:text="${order.status}">
+                </span>
+              </div>
+
+              <p class="card-text small text-muted mb-3" th:text="${order.description}">
+                Product description...
+              </p>
+
+              <div class="row">
+                <div class="col-sm-6">
+                  <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <i class="bi bi-box-seam me-2 text-secondary"></i> Quantity
+                      <strong th:text="${order.quantity}"></strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <i class="bi bi-currency-rupee me-2 text-secondary"></i> Price/Unit
+                      <strong>₹<span th:text="${order.pricePerUnit}"></span></strong>
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-sm-6">
+                  <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <i class="bi bi-percent me-2 text-secondary"></i> Discount
+                      <strong><span th:text="${order.discount}"></span>%</strong>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                      <i class="bi bi-wallet2 me-2 text-secondary"></i> Final Price
+                      <strong class="text-success">₹<span th:text="${order.finalPrice}"></span></strong>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-4 small text-muted mb-2">
+                <div><i class="bi bi-receipt me-1"></i> Order ID: <span th:text="${order.orderId}"></span></div>
+                <div><i class="bi bi-credit-card me-1"></i> Payment ID: <span th:text="${order.paymentId}"></span></div>
+              </div>
+
+              <div class="small text-muted d-flex align-items-center">
+                <i class="bi bi-person-badge me-1"></i>
+                <strong>Seller:</strong> <span th:text="${order.seller.name}"></span>
+                &nbsp;|&nbsp;
+                <i class="bi bi-person me-1"></i>
+                <strong>Buyer:</strong> <span th:text="${order.users.name}"></span>
+                <div class="ms-auto">
+                  <a onclick="return confirm('Are you sure want to cancel this order?')" th:href="@{CancelOrder(id = ${order.id})}" th:if="${order.status.name() == 'CONFIRMED'}" class="btn btn-danger btn-sm">Cancel Order</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div class="text-center" th:if="${orders == null or orders.isEmpty()}">
+      <h5 class="text-muted">No orders found.</h5>
+    </div>
+
+  </div>
+</main>
+
+<!-- Optional hover styling -->
+<style>
+  .order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,.1);
+    transition: all .3s ease;
+  }
+</style>
+</html>
